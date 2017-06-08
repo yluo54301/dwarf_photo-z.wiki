@@ -10,4 +10,4 @@
 
   - Make a figure for predicted lensing signal to noise, as a function of redshift.
 
- - Shredding - when we get true Wide depth data, let's look at how many galaxies (and what redshifts) are being shredded. This might affect our completeness, depending on what redshift it goes out to.
+ - Shredding - when we get true Wide depth data, let's look at how many galaxies (and what redshifts) are being shredded. This might affect our completeness, depending on what redshift it goes out to. As a first step, we can look at how many HSC objects are paired to each COSMOS galaxy -- if a galaxy was shredded, there should probably be many HSC objects matched to a single COSMOS object.
