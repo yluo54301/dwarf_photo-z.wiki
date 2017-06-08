@@ -1,4 +1,6 @@
  - Extend Random Forest implementation to get higher completeness cuts (lower probabilities of being a dwarf. Right now it's discretizing those probabilities, and we can't get to lower probabilities)
+  - Getting to at least 90% would be a good start.
+
  - Create a clean version of the magnitude limit (95%) vs. redshift plot. Add some extra lines for other surveys 
    - PRIMUS
    - GAMA
