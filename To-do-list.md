@@ -1,0 +1,7 @@
+ - Extend Random Forest implementation to get higher completeness cuts (lower probabilities of being a dwarf. Right now it's discretizing those probabilities, and we can't get to lower probabilities)
+ - Create a clean version of the magnitude limit (95%) vs. redshift plot. Add some extra lines for other surveys 
+   - PRIMUS
+   - GAMA, VVDS [mag limited version 22.5], Deep2)
+   - We can get their quoted limits, but we can also make a plot for these surveys using the HSC cross-reference specz table. That'll show what the magnitude limit is in practice
+
+  - Make a figure for predicted lensing signal to noise, as a function of redshift.
