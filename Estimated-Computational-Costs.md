@@ -49,5 +49,7 @@ Everything in this section assumes 5 image channels, initially 200x200 pixels, c
 
 # Storage requirements
 50000 galaxies:
- $50000 galaxies \times 5 channels \times 50px \times 50px \ times 8 bytes =$ 5 GB
+ 
+50000 galaxies * 5 channels * 50px * 50px * 8 bytes = 5 GB
+
 (50px x 50px should be 10" x 10", if I remember the pixel scale correctly)
