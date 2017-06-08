@@ -8,4 +8,4 @@
 
   - Make a figure for predicted lensing signal to noise, as a function of redshift.
 
- - Shredding - when we get true Wide depth data, let's look at how many galaxies (and what redshifts) are being shredded
+ - Shredding - when we get true Wide depth data, let's look at how many galaxies (and what redshifts) are being shredded. This might affect our completeness, depending on what redshift it goes out to.
