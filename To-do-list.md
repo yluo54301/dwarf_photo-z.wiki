@@ -7,3 +7,5 @@
    - We can get their quoted limits, but we can also make a plot for these surveys using the HSC cross-reference specz table. That'll show what the magnitude limit is in practice
 
   - Make a figure for predicted lensing signal to noise, as a function of redshift.
+
+ - Shredding - when we get true Wide depth data, let's look at how many galaxies (and what redshifts) are being shredded
