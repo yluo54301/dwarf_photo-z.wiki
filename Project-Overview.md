@@ -30,8 +30,9 @@ Sort of. First, we think their photometry-based results are probably high qualit
 # Follow the Data
 
 1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
-   - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
-2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. This gets us to a completeness of 80% and a purity of ~30%.
+  - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
+2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
+  - This gets us to a completeness of 80% and a purity of ~30%.
 3) I construct a deep convolutional neural network using [keras](https://keras.io/).
 4) The network is trained on ~1000 galaxy images from the COSMOS field
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
