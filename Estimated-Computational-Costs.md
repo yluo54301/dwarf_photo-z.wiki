@@ -1,13 +1,21 @@
 # Numbers
 HSC-Wide finds approximately 0.5 million objects / sq. deg
- - PDR1 - WIDE: 52M objects (PDR 1)
- - PDR1 - COSMOS fake-wide (median seeing): 1.2M objects
+
+| Dataset       | # Objects           | Data Release | 
+| ------------- |-------------:|:-------------:|
+| Wide      | 52M | PDR 1 |
+| COSMOS fake-Wide (median seeing)      | 1.2M | PDR 1 |
+
 
 Dwarfs in COSMOS field (Stellar mass between 10^8 - 10^9):
- - z < 0.1  :  200 objects 
- - z < 0.15 :  800
- - z < 0.2  : 1600 objects
- - z < 0.3  : 4700 objects
+
+|        | # Dwarfs           |
+| ------------- |-------------:|
+| z < 0.1      | 200 |
+| z < 0.15     | 800      |
+| z < 0.2 | 1600      |
+| z < 0.3 | 4700      |
+
 
 we estimate about 1000 true dwarfs / square degree (z<.2); 500/sq. deg. (z<0.15)
  - if we scale to 170 sq. deg we'd need at least 170,000
@@ -22,7 +30,7 @@ Is it better to do a straight magnitude cut, or to use the random forest classif
 
 
 # Timing
-Everything in this section assumes 5 image channels, initially 200x200 pixels, cutout to 50x50 pixels, unless otherwise noted.
+Everything in this section assumes 5 image channels, initially 200x200 pixels, cutout to 50x50 pixels, unless otherwise noted.  These times were run on my Macbook Pro (Late 2013); when I run on my Mac Pro (Mid 2010), it takes ~7x longer to read in data, and ~5x longer to train; application run-time is about the same.
 
 ## Reading in Data
 ### Benchmark (200 galaxies)
@@ -47,9 +55,7 @@ Everything in this section assumes 5 image channels, initially 200x200 pixels, c
 3 minutes
 
 
-# Storage requirements
-50000 galaxies:
- 
+# Storage requirements 
 50000 galaxies * 5 channels * 50px * 50px * 8 bytes = 5 GB
 
-(50px x 50px should be 10" x 10", if I remember the pixel scale correctly)
+(50px * 50px should be 10" * 10", if I remember the pixel scale correctly)
