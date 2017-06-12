@@ -7,6 +7,16 @@ Identify low redshift dwarf galaxies. When we say "low redshift" and "dwarf gala
 
 Right now we are treating this as a **binary classification problem**: given a particular object, we classify whether we think it is/isn't a low redshift dwarf.  If things go well, maybe we'll be able to squeeze more information out of the neural network, not just a binary classification.
 
+## Science Motivation
+We'd like to do weak lensing around the lowest mass galaxies that we can. But as you go to lower masses, lensing signal drops. In order to do a stacked analysis, we'll need lots of dwarf galaxies. Fortunately the Hyper Suprime Cam (HSC) has lots of galaxies -- we just have to figure out which ones are low redshift + dwarfs.
+
+## Deep Neural Network Motivation
+Traditionally redshifts and stellar masses are done using reduced photometry, rather than image-level data. Why are you trying an approach that requires image-level data?
+
+Photometric redshifts, especially for low redshift dwarfs, have lots of degeneracies in photometry-space -- it's easy for a low redshift dwarf to look like a z~2, more massive galaxy.  These degeneracies can sometimes be broken with narrow-band photometry, but we don't any datasets that are large enough and include narrowband photometry.  What we do have is a large dataset with very *deep* imaging (in broadbands) -- maybe this depth will add extra spatial information to help break the photometric degeneracies? For example, maybe low redshift dwarfs are more/less clumpy than more massive high redshift galaxies.
+
+But it's also possible the image-level data won't help that much.  Still, we think it's worth a shot.
+
 # Available data
 
 [Hyper Suprime Cam (HSC) survey](http://hsc.mtk.nao.ac.jp/ssp/)
@@ -30,9 +40,9 @@ Sort of. First, we think their photometry-based results are probably high qualit
 # Follow the Data
 
 1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
-  - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
+   - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
 2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
-  - This gets us to a completeness of 80% and a purity of ~30%.
+   - This gets us to a completeness of 80% and a purity of ~30%.
 3) I construct a deep convolutional neural network using [keras](https://keras.io/).
 4) The network is trained on ~1000 galaxy images from the COSMOS field
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
