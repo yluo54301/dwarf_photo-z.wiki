@@ -15,6 +15,8 @@ Traditionally redshifts and stellar masses are done using reduced photometry, ra
 
 Photometric redshifts, especially for low redshift dwarfs, have lots of degeneracies in photometry-space -- it's easy for a low redshift dwarf to look like a z~2, more massive galaxy.  These degeneracies can sometimes be broken with narrow-band photometry, but we don't any datasets that are large enough and include narrowband photometry.  What we do have is a large dataset with very *deep* imaging (in broadbands) -- maybe this depth will add extra spatial information to help break the photometric degeneracies? For example, maybe low redshift dwarfs are more/less clumpy than more massive high redshift galaxies.
 
+[EDIT: include a sample image of the 2 galaxies demonstrating the photometric redshift degeneracy, and how the galaxies sometimes have different morphologies)
+
 But it's also possible the image-level data won't help that much.  Still, we think it's worth a shot.
 
 # Available data
@@ -35,7 +37,9 @@ The input data (listed above) isn't enough to build a neural network. We need a 
 ### Why trust L'aigle's photometric catalog?
 Wait, you're using photometric redshifts, as the truth table for a photometric project? Isn't that doubly unreliable?
 
-Sort of. First, we think their photometry-based results are probably high quality -- there's ~30 bands (including multiple narrow bands). This gives lots of hope for breaking the degeneracies that affect photometric redshifts and stellar masses. Second, this allows us to have uniform coverage within the redshift; if we only trained on HSC objects which already had public spec-z's, then we'd have to worry about having a non-representative training set. (See: [Beck et al. 2017](http://adsabs.harvard.edu/abs/2017MNRAS.468.4323B)).  So we pay a [hopefully small] cost, in exchange for not having to worry about [ignorability](https://en.wikipedia.org/wiki/Ignorability).
+Sort of. First, we think their photometry-based results are probably high quality -- there's ~30 bands (including multiple narrow bands). This gives lots of hope for breaking the degeneracies that affect photometric redshifts and stellar masses. (Note: in the galaxies shown above, the COSMOS photo-z's were able to get the correct redshift, while the HSC photo-z's did not.) 
+
+Second, this allows us to have uniform coverage within the redshift; if we only trained on HSC objects which already had public spec-z's, then we'd have to worry about having a non-representative training set. (See: [Beck et al. 2017](http://adsabs.harvard.edu/abs/2017MNRAS.468.4323B)).  So we pay a [hopefully small] cost, in exchange for not having to worry about [ignorability](https://en.wikipedia.org/wiki/Ignorability).
 
 # Follow the Data
 
