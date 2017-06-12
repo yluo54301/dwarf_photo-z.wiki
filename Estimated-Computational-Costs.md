@@ -59,3 +59,4 @@ Everything in this section assumes 5 image channels, initially 200x200 pixels, c
 50000 galaxies * 5 channels * 50px * 50px * 8 bytes = 5 GB
 
 (50px * 50px should be 10" * 10", if I remember the pixel scale correctly)
+(EDIT: add a sample image of the size 50*50 pix)
