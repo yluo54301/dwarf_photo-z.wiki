@@ -47,10 +47,13 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 # Follow the Data
 
 1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
+   - I don't do this myself. This has already been done.
    - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
 2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
    - This gets us to a completeness of 80% and a purity of ~30%.
+   - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
 3) I construct a deep convolutional neural network using [keras](https://keras.io/).
+   - The code for this currently lives in `dwarfz/DNN/keras_prototype.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/DNN/keras_prototype.ipynb)
 4) The network is trained on ~1000 galaxy images from the COSMOS field
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
 
