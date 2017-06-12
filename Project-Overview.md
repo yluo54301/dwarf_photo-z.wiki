@@ -1,0 +1,38 @@
+What are we doing exactly? How does data flow through the pipeline we're building?
+
+# Goal
+Identify low redshift dwarf galaxies. When we say "low redshift" and "dwarf galaxy" we mean
+  - low redshift: z < 0.15
+  - dwarf galaxy: 10^8 < M_stellar < 10^9
+
+Right now we are treating this as a **binary classification problem**: given a particular object, we classify whether we think it is/isn't a low redshift dwarf.  If things go well, maybe we'll be able to squeeze more information out of the neural network, not just a binary classification.
+
+# Available data
+
+[Hyper Suprime Cam (HSC) survey](http://hsc.mtk.nao.ac.jp/ssp/)
+
+  - [Catalog data](https://hsc-release.mtk.nao.ac.jp/doc/index.php/tools/) for identified objects:
+     - photometry (cmodel, kron, aperture, etc.)
+     - size/shape estimates
+     - [photometric redshifts](https://hsc-release.mtk.nao.ac.jp/doc/index.php/photometric-redshifts/) 
+  - Image data for identified objects:
+     - 5 broadbands: *g*, *r*, *i*, *z*, *y*
+     - some narrow band imaging does exist, but not for the Wide layer.
+
+## Training using COSMOS data
+The input data (listed above) isn't enough to build a neural network. We need a labelled training dataset: a set of images, and a trustworthy set of classification results for those galaxies.  For a training set, we chose Wide layer objects within the [COSMOS field](http://cosmos.astro.caltech.edu/), using stellar masses and photo-z's from the [L'aigle et al. (2016) catalog](http://adsabs.harvard.edu/abs/2016ApJS..224...24L).
+
+### Why trust L'aigle's photometric catalog?
+Wait, you're using photometric redshifts, as the truth table for a photometric project? Isn't that doubly unreliable?
+
+Sort of. First, we think their photometry-based results are probably high quality -- there's ~30 bands (including multiple narrow bands). This gives lots of hope for breaking the degeneracies that affect photometric redshifts and stellar masses. Second, this allows us to have uniform coverage within the redshift; if we only trained on HSC objects which already had public spec-z's, then we'd have to worry about having a non-representative training set. (See: [Beck et al. 2017](http://adsabs.harvard.edu/abs/2017MNRAS.468.4323B)).  So we pay a [hopefully small] cost, in exchange for not having to worry about [ignorability](https://en.wikipedia.org/wiki/Ignorability).
+
+# Follow the Data
+
+1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
+   - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
+2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. This gets us to a completeness of 80% and a purity of ~30%.
+3) I construct a deep convolutional neural network using [keras](https://keras.io/).
+4) The network is trained on ~1000 galaxy images from the COSMOS field
+5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
+
