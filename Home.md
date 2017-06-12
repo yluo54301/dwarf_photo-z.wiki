@@ -1,5 +1,6 @@
-Welcome to the dwarf_photo-z wiki!
+If you're looking for somewhere to start, go to our [Project Overview](https://github.com/egentry/dwarf_photo-z/wiki/Project-Overview) page. 
 
-# Table of Contents
+# Important Pages
+ - [An overview of this project](https://github.com/egentry/dwarf_photo-z/wiki/Project-Overview)
  - [A discussion of estimated run times, storage requirements, number of objects](https://github.com/egentry/dwarf_photo-z/wiki/Estimated-Computational-Costs)
  - [Ongoing to-do list](https://github.com/egentry/dwarf_photo-z/wiki/To-do-list)
