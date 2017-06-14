@@ -9,6 +9,10 @@ Identify low redshift dwarf galaxies. When we say "low redshift" and "dwarf gala
 
 Right now we are treating this as a **binary classification problem**: given a particular object, we classify whether we think it is/isn't a low redshift dwarf.  If things go well, maybe we'll be able to squeeze more information out of the neural network, not just a binary classification.
 
+Here's what the galaxy demographics look like in COSMOS (we're trying to find galaxies in the red box):
+
+![COSMOS demographics](https://photos-4.dropbox.com/t/2/AABvf9wkz5AqYzbZHu_rFOdozCtHW_qA2o8HuPHz4pg2Jg/12/36425283/png/32x32/3/1497477600/0/2/COSMOS%20demographics.png/EICy2RsY_c-8ASACKAI/K6c6AYVZlGeNoXm5kFp2gytujryaw4DzVNLKFIp8Mmc?dl=0&size=1280x960&size_mode=3)
+
 ## Science Motivation
 We'd like to do weak lensing around the lowest mass galaxies that we can. But as you go to lower masses, lensing signal drops. In order to do a stacked analysis, we'll need lots of dwarf galaxies. Fortunately the Hyper Suprime Cam (HSC) has lots of galaxies -- we just have to figure out which ones are low redshift + dwarfs.
 
