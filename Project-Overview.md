@@ -50,10 +50,13 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 
 # Follow the Data
 
-1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
+### 1) HSC Pipeline
+ Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
    - I don't do this myself. [This has already been done](https://arxiv.org/abs/1702.08449).
    - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
-2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
+
+### 2) Pre-cut (photometry only)
+ I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
    - This gets us to a completeness of 80% and a purity of ~30%.
    - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
 
@@ -62,7 +65,8 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 ![purity](https://photos-5.dropbox.com/t/2/AAAsYVYk0xUP3wUz8s7HRPrTjpqP1HjTMWpL8VIWMiM0Kg/12/36425283/png/32x32/3/1497477600/0/2/tmp-purity_vs_number_objects.png/EICy2RsY-8-8ASACKAI/bOKpuAw0OpiDAOba1rJnhmA3iw-yNoHRGM6CoNs5gKk?dl=0&size=1280x960&size_mode=3)
 
 
-3) I construct a deep convolutional neural network using [keras](https://keras.io/).
+### 3) Constructing a DNN
+ I construct a deep convolutional neural network using [keras](https://keras.io/).
    - The code for this currently lives in `dwarfz/DNN/keras_prototype.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/DNN/keras_prototype.ipynb)
 
     ```model = Sequential()
@@ -85,10 +89,12 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
     model.add(Dense(nb_dense))
     model.add(Dense(1, activation="sigmoid"))```
 
-4) The network is trained on ~1000 galaxy images from the COSMOS field.
+### 4) Training the DNN
+ The network is trained on ~1000 galaxy images from the COSMOS field.
 This is about the size (~20") and resolution we expect to use, except we'll be using 5-band data, rather than this 1-band image.
 
 ![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
 
-5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
+### 5) Applying the DNN
+ The network is applied to ~170,000 galaxies in the HSC Wide layer.
 
