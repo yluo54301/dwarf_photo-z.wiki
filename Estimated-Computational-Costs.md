@@ -29,7 +29,7 @@ Everything in this section assumes 5 image channels, initially 200x200 pixels, c
 | | Number of Objects | Runtime|
 |-|--:|--:|
 |Benchmark |200 | 8 sec|
-|Extrapolated | 1200 | 50 min|
+|Extrapolated | 50,000 | 50 min|
 
 (NB: this benchmark may not be representative; I had already loaded the data multiple times, and that can make it run faster than the first load. Also, I was reading in from a solid state drive)
 
