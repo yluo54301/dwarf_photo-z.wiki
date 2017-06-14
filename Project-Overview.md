@@ -79,8 +79,8 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
     model.add(Dense(nb_dense))
     model.add(Dense(1, activation="sigmoid"))```
 
-4) The network is trained on ~1000 galaxy images from the COSMOS field
-This is about the size and resolution we expect to use, except we'll be using 5-band data
+4) The network is trained on ~1000 galaxy images from the COSMOS field.
+This is about the size (~20") and resolution we expect to use, except we'll be using 5-band data, rather than this 1-band image.
 
 ![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
 
