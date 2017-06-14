@@ -56,6 +56,12 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
    - This gets us to a completeness of 80% and a purity of ~30%.
    - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
+
+![completeness](https://photos-6.dropbox.com/t/2/AADkvTG79iKK3xYTGFNs-04OUzA_QL5jXLQniR5R_ljfFg/12/36425283/png/32x32/3/1497477600/0/2/tmp-completeness_vs_number_objects.png/EICy2RsY_M-8ASACKAI/AWIJxLnhrAQJynVTl3bQRx8BedpMQTrK6R--DSOiTrQ?dl=0&size=1280x960&size_mode=3)
+
+![purity](https://photos-5.dropbox.com/t/2/AAAsYVYk0xUP3wUz8s7HRPrTjpqP1HjTMWpL8VIWMiM0Kg/12/36425283/png/32x32/3/1497477600/0/2/tmp-purity_vs_number_objects.png/EICy2RsY-8-8ASACKAI/bOKpuAw0OpiDAOba1rJnhmA3iw-yNoHRGM6CoNs5gKk?dl=0&size=1280x960&size_mode=3)
+
+
 3) I construct a deep convolutional neural network using [keras](https://keras.io/).
    - The code for this currently lives in `dwarfz/DNN/keras_prototype.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/DNN/keras_prototype.ipynb)
 
