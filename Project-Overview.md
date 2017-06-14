@@ -37,6 +37,8 @@ But it's also possible the image-level data won't help that much.  Still, we thi
 ## Training using COSMOS data
 The input data (listed above) isn't enough to build a neural network. We need a labelled training dataset: a set of images, and a trustworthy set of classification results for those galaxies.  For a training set, we chose Wide layer objects within the [COSMOS field](http://cosmos.astro.caltech.edu/), using stellar masses and photo-z's from the [L'aigle et al. (2016) catalog](http://adsabs.harvard.edu/abs/2016ApJS..224...24L).
 
+![COSMOS field](https://photos-4.dropbox.com/t/2/AADbcde_coXS-mCXkYZBnlkQCUxSEb3B8sYuhi9KxNotsg/12/36425283/png/32x32/3/1497474000/0/2/COSMOS%20completeness.png/EICy2RsYz868ASACKAI/VaT6wmjkyVLN67DRcnMyYABsrtqWD7uiTRjLgObT-Ko?dl=0&size=1280x960&size_mode=3)
+
 ### Why trust L'aigle's photometric catalog?
 Wait, you're using photometric redshifts, as the truth table for a photometric project? Isn't that doubly unreliable?
 
@@ -54,6 +56,28 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
    - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
 3) I construct a deep convolutional neural network using [keras](https://keras.io/).
    - The code for this currently lives in `dwarfz/DNN/keras_prototype.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/DNN/keras_prototype.ipynb)
+
+    ```model = Sequential()
+
+    model.add(Conv2D(n_conv_filters, conv_kernel_size,
+                        padding='same', input_shape=input_shape))
+    model.add(Activation('relu'))
+    model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(Dropout(dropout_fraction))
+
+
+    model.add(Conv2D(n_conv_filters, conv_kernel_size*2,
+                        padding='same', input_shape=input_shape))
+    model.add(Activation('relu'))
+    model.add(MaxPooling2D(pool_size=(2, 2)))
+    model.add(Dropout(dropout_fraction))
+    
+    model.add(Flatten())
+    model.add(Dense(2*nb_dense))
+    model.add(Dense(nb_dense))
+    model.add(Dense(1, activation="sigmoid"))```
+
 4) The network is trained on ~1000 galaxy images from the COSMOS field
+![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
 
