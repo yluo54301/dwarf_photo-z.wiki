@@ -3,6 +3,8 @@ What are we doing exactly? How does data flow through the pipeline we're buildin
 # Goal
 Identify low redshift dwarf galaxies. When we say "low redshift" and "dwarf galaxy" we mean
   - low redshift: z < 0.15
+
+    AND
   - dwarf galaxy: 10^8 < M_stellar < 10^9
 
 Right now we are treating this as a **binary classification problem**: given a particular object, we classify whether we think it is/isn't a low redshift dwarf.  If things go well, maybe we'll be able to squeeze more information out of the neural network, not just a binary classification.
@@ -49,7 +51,7 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 # Follow the Data
 
 1) Images get fed through HSC's pipeline, resulting in the cataloged data. (Objects identified, fluxes measured, etc)
-   - I don't do this myself. This has already been done.
+   - I don't do this myself. [This has already been done](https://arxiv.org/abs/1702.08449).
    - When you filter out objects with bad photometry, the remaining objects are ~0.2% pure (only ~1 in 500 objects is actually a low redshift dwarf)
 2) I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
    - This gets us to a completeness of 80% and a purity of ~30%.
@@ -79,6 +81,8 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 
 4) The network is trained on ~1000 galaxy images from the COSMOS field
 This is about the size and resolution we expect to use, except we'll be using 5-band data
+
 ![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
+
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
 
