@@ -78,6 +78,7 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
     model.add(Dense(1, activation="sigmoid"))```
 
 4) The network is trained on ~1000 galaxy images from the COSMOS field
+This is about the size and resolution we expect to use, except we'll be using 5-band data
 ![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
 5) The network is applied to ~170,000 galaxies in the HSC Wide layer.
 
