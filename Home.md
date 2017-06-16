@@ -2,5 +2,6 @@ If you're looking for somewhere to start, go to our [Project Overview](https://g
 
 # Important Pages
  - [An overview of this project](https://github.com/egentry/dwarf_photo-z/wiki/Project-Overview)
- - [A discussion of estimated run times, storage requirements, number of objects](https://github.com/egentry/dwarf_photo-z/wiki/Estimated-Computational-Costs)
+ - [Directory of public notes from discussions about this project](https://github.com/egentry/dwarf_photo-z/wiki/Directory-of-Discussions)
+ - [Estimats of run times, storage requirements, number of objects](https://github.com/egentry/dwarf_photo-z/wiki/Estimated-Computational-Costs)
  - [Ongoing to-do list](https://github.com/egentry/dwarf_photo-z/wiki/To-do-list)
