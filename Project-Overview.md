@@ -11,7 +11,7 @@ Right now we are treating this as a **binary classification problem**: given a p
 
 Here's what the galaxy demographics look like in COSMOS (we're trying to find galaxies in the red box):
 
-![COSMOS demographics](https://photos-4.dropbox.com/t/2/AABvf9wkz5AqYzbZHu_rFOdozCtHW_qA2o8HuPHz4pg2Jg/12/36425283/png/32x32/3/1497477600/0/2/COSMOS%20demographics.png/EICy2RsY_c-8ASACKAI/K6c6AYVZlGeNoXm5kFp2gytujryaw4DzVNLKFIp8Mmc?dl=0&size=1280x960&size_mode=3)
+![COSMOS demographics (2d histogram of photo-z and stellar mass](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_15-COSMOS%20demographics.png?raw=true)
 
 ## Science Motivation
 We'd like to do weak lensing around the lowest mass galaxies that we can. But as you go to lower masses, lensing signal drops. In order to do a stacked analysis, we'll need lots of dwarf galaxies. Fortunately the Hyper Suprime Cam (HSC) has lots of galaxies -- we just have to figure out which ones are low redshift + dwarfs.
@@ -43,7 +43,7 @@ But it's also possible the image-level data won't help that much.  Still, we thi
 ## Training using COSMOS data
 The input data (listed above) isn't enough to build a neural network. We need a labelled training dataset: a set of images, and a trustworthy set of classification results for those galaxies.  For a training set, we chose Wide layer objects within the [COSMOS field](http://cosmos.astro.caltech.edu/), using stellar masses and photo-z's from the [L'aigle et al. (2016) catalog](http://adsabs.harvard.edu/abs/2016ApJS..224...24L).
 
-![COSMOS field](https://photos-4.dropbox.com/t/2/AADbcde_coXS-mCXkYZBnlkQCUxSEb3B8sYuhi9KxNotsg/12/36425283/png/32x32/3/1497474000/0/2/COSMOS%20completeness.png/EICy2RsYz868ASACKAI/VaT6wmjkyVLN67DRcnMyYABsrtqWD7uiTRjLgObT-Ko?dl=0&size=1280x960&size_mode=3)
+![COSMOS field, showing which objects were successfully matched to HSC objects](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_15-HSC_COSMOS_field_completeness.png?raw=true)
 
 ### Why trust L'aigle's photometric catalog?
 Wait, you're using photometric redshifts, as the truth table for a photometric project? Isn't that doubly unreliable?
@@ -64,9 +64,9 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
    - This gets us to a completeness of 80% and a purity of ~30%.
    - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
 
-![completeness](https://photos-6.dropbox.com/t/2/AADkvTG79iKK3xYTGFNs-04OUzA_QL5jXLQniR5R_ljfFg/12/36425283/png/32x32/3/1497477600/0/2/tmp-completeness_vs_number_objects.png/EICy2RsY_M-8ASACKAI/AWIJxLnhrAQJynVTl3bQRx8BedpMQTrK6R--DSOiTrQ?dl=0&size=1280x960&size_mode=3)
+![completeness of our Random Forest classifier as a function of estimated number of objects per square degree that it accepts (paramterized by the probability threshold for it selecting vs. rejecting an object)](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_15-completeness_vs_density-simplified.png?raw=true)
 
-![purity](https://photos-5.dropbox.com/t/2/AAAsYVYk0xUP3wUz8s7HRPrTjpqP1HjTMWpL8VIWMiM0Kg/12/36425283/png/32x32/3/1497477600/0/2/tmp-purity_vs_number_objects.png/EICy2RsY-8-8ASACKAI/bOKpuAw0OpiDAOba1rJnhmA3iw-yNoHRGM6CoNs5gKk?dl=0&size=1280x960&size_mode=3)
+![purity of our Random Forest classifier as a function of estimated number of objects per square degree that it accepts (paramterized by the probability threshold for it selecting vs. rejecting an object)](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_15-purity_vs_density-simplified.png?raw=true)
 
 
 ### 3) Constructing a DNN
@@ -76,14 +76,14 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
     ```model = Sequential()
 
     model.add(Conv2D(n_conv_filters, conv_kernel_size,
-                        padding='same', input_shape=input_shape))
+                     padding='same', input_shape=input_shape))
     model.add(Activation('relu'))
     model.add(MaxPooling2D(pool_size=(2, 2)))
     model.add(Dropout(dropout_fraction))
 
 
     model.add(Conv2D(n_conv_filters, conv_kernel_size*2,
-                        padding='same', input_shape=input_shape))
+                     padding='same', input_shape=input_shape))
     model.add(Activation('relu'))
     model.add(MaxPooling2D(pool_size=(2, 2)))
     model.add(Dropout(dropout_fraction))
@@ -94,8 +94,9 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
     model.add(Dense(1, activation="sigmoid"))```
 
 ### 4) Training the DNN
- The network is trained on ~1000 galaxy images from the COSMOS field.
-This is about the size (~20") and resolution we expect to use, except we'll be using 5-band data, rather than this 1-band image.
+ The network is trained on ~1000 galaxy images from the COSMOS field, about 1/3 of which are true low-z dwarfs.
+
+Below, we show a sample single-band sample image of the images we'll be using as inputs. It's about the size (~20") and resolution we expect to use, except we'll be using 5-band data, rather than this 1-band image. Images will have an [arcsinh magnitude stretch](http://classic.sdss.org/dr7/algorithms/fluxcal.html) applied to the surface brightness of each pixel, and will not be renormalized (i.e. the images will retain information about their apparent magnitudes). 
 
 ![](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
 
