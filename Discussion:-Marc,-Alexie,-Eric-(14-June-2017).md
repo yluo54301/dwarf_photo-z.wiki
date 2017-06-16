@@ -25,7 +25,7 @@ Marc: the network provides a probability as the output. Check the probability di
 
 Marc: it starts to be slow when you use large sample (specifically reading it in is the limiting step, not applying the model). Are you using the CPU or the GPU on your laptop? Eric, I don’t know which one the laptop uses. The convolutions are faster in the GPUs. These operations work better on the GPUs. They are designed for processing images.
 
-Marc: the part that is computationally expensive is the training phase.
+Marc: the part that is computationally expensive is the training phase.  If it's taking too long to converge while training, one approach you could try is using a "warm start" -- train for a few batches *without added noise*, so that the network will quickly get into the right region of parameter space. Then turn the added noise back on, so that the final model won't be overfit.
 
 Us: We're estimating reading in the full dataset will be the slowest stage, but that's because we don't yet have a good estimate for how long it'll take to train
 
