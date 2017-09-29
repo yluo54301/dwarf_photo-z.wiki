@@ -37,7 +37,7 @@ To get a visual idea of the difference between Random Forest and Logistic Regres
 
 
 # Results
-Summary plots given below; for more details, check out [the ROC notebook](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb).
+Summary plots given below; for more details, check out [the classifier comparison notebook](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_comparison.ipynb).
 ## Completeness
 ![Completeness as a function of number of objects per sq. deg. for each algorithm](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-completeness_vs_density.png?raw=true)
 
