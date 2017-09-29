@@ -62,7 +62,7 @@ Second, this allows us to have uniform coverage within the redshift; if we only 
 ### 2) Pre-cut (photometry only)
  I use my [pre-cuts](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts) to reduce the sample size from 500,000 objects / sq. deg. to 500-1000 objects / sq. deg.  This is done using a Random Forest classifier, with cmodel photometry and [FRANKEN-Z](https://github.com/joshspeagle/frankenz) photometric redshifts. 
    - This gets us to a completeness of 80% and a purity of ~30%.
-   - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_ROC_curves.ipynb)
+   - The code for this currently lives in `dwarfz/catalog_only_classifier/classifier_comparison.ipynb` [(link)](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_comparison.ipynb)
 
 ![completeness of our Random Forest classifier as a function of estimated number of objects per square degree that it accepts (paramterized by the probability threshold for it selecting vs. rejecting an object)](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_15-completeness_vs_density-simplified.png?raw=true)
 
