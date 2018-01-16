@@ -1,3 +1,15 @@
+
+# Higher Priority
+ - Create a system for logging my changes to the architecture/hyperparameters, and the effects of those changes. The goal is to be able to say what changes had the biggest impact, so we can learn something from this process, rather than just random walking until we get something "good"
+
+ - Improve the neural network architecture + hyperparameters to get better results
+
+ - Create a better pipeline combining the Random Forest pre-filter and the neural network classifier, for both training and testing. The goal is to be able to do sensitivity tests like "If we change the redshift cutoff for what we consider a 'nearby dwarf', how does that change our results?"
+
+
+# Lower Priority
+ - Create a way for visualizing "how" a neural network makes the classification. One possibility is getting this to work: https://blog.keras.io/how-convolutional-neural-networks-see-the-world.html
+
  - Figure out how to save + load RandomForest models, hopefully in a portable way (not with pickle)
 
  - When the true Wide depth data is reduced for the COSMOS field, re-create the training set + catalog-only Random Forest classifier
