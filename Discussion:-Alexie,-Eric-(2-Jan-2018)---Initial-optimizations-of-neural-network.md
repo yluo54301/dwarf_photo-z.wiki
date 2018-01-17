@@ -5,8 +5,6 @@ I had a basic implementation of a neural network, but had not tried optimizing t
 
 [add bad roc curve]
 
-[add bad pr curve]
-
 Those results are fairly weak, so I have been trying to improve things. 
 
 ## Update
@@ -17,11 +15,9 @@ The main things I have tried:
  - Testing different options for the optimizer (learning rate, momentum, etc)
  - Many smaller tweaks
 
-I have already seen some progress:
+I have already seen _some_ progress:
 
 [add good roc curve]
-
-[add good pr curve]
 
 But while getting that improvement, I found that I need a good way to keep track of whether a change improved the results.  There are a number of different parameters you can tweak, so after many changes I might be getting better results, but it is hard to know _which change_ led to the better results.  This means I should think of a way to log my changes and the effects of those changes.
 
