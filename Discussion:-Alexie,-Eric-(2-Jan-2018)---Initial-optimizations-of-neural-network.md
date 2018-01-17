@@ -3,7 +3,7 @@
 
 I had a basic implementation of a neural network, but had not tried optimizing the architecture or hyperparameters.  Here is a sample ROC curve without many changes:
 
-[add bad roc curve]
+![worse, initial ROC curve](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2018_01/ROC_bad.png)
 
 Those results are fairly weak, so I have been trying to improve things. 
 
@@ -17,7 +17,7 @@ The main things I have tried:
 
 I have already seen _some_ progress:
 
-[add good roc curve]
+![better ROC curve](https://github.com/egentry/dwarf_photo-z/raw/master/misc/linkable_images/2018_01/ROC_better.png)
 
 But while getting that improvement, I found that I need a good way to keep track of whether a change improved the results.  There are a number of different parameters you can tweak, so after many changes I might be getting better results, but it is hard to know _which change_ led to the better results.  This means I should think of a way to log my changes and the effects of those changes.
 
@@ -28,7 +28,7 @@ A table on this wiki, with the following columns:
 |Description of Change | Metrics (before) | Metrics (after) | ROC plot (before) | ROC plot (after) |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Changed `n_conv_filters` from 8 to 16  | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | [image] | [image] |
-| Changed `learning_rate` from .01 to .001  | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | [image] | [image] |
+| Turned off image rotations of arbitrary angles  | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | [image] | [image] |
 
 # Problems I have experience in the past.
 1) It can be hard keeping the table and hyperparameter search systematic. As we come up with new ideas to test, it keeps adding extra dimensions. This is why I am thinking of simply having a column of "what changed" rather than a column for each parameter value (like `n_conv_filters`, `learning_rate`, ...)
