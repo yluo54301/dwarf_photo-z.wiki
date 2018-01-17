@@ -8,7 +8,7 @@
 
 # Priority 2
 
- - Create a system for using a file of neural network hyperparameters (such as `n_conv_filters = ...`). Each time a new parameter file is used, hash it, and copy it to a directory. Use the hash in the "hyperparameter optimizing table", so that I don't need to include all the parameters in the table, but I can still look up the full set of hyperparameters if needed.
+ - Create a system for using an input file of neural network hyperparameters (such as `n_conv_filters = ...`). Each time a new parameter file is used, hash it, and copy it to a directory. Use the hash in the "hyperparameter optimizing table", so that I don't need to include all the parameters in the table, but I can still look up the full set of hyperparameters if needed.
    - Complications: ensuring backward-compatibility would be a pain. I should probably just declare this bit of functionality unstable, and not expect backward-compatibility. (For example, if I add a new hyperparameter, I will probably add a default value matching the previous behavior [when possible] but not guarantee that this will always be possible.)
 
 # Priority 3 (Lowest Priority)
