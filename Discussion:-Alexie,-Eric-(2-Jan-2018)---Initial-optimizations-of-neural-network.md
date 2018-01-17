@@ -4,16 +4,18 @@
 I had a basic implementation of a neural network, but had not tried optimizing the architecture or hyperparameters.  Here is a sample ROC curve without many changes:
 
 [add bad roc curve]
+
 [add bad pr curve]
 
-## Update
 Those results are fairly weak, so I have been trying to improve things. 
 
+## Update
+
 The main things I have tried:
- - Improving the data augmentation to allow arbitrary rotation of images (not just flips in x/y).
+ - Improving the data augmentation. It now allows arbitrary rotation of images (not just flips in x/y).
  - Adding/removing convolutional layers
-Testing different options for the optimizer (learning rate, momentum, etc)
-In addition to a number of other smaller tweaks
+ - Testing different options for the optimizer (learning rate, momentum, etc)
+ - Many smaller tweaks
 
 I have already seen some progress:
 
@@ -21,17 +23,10 @@ I have already seen some progress:
 
 [add good pr curve]
 
-But while getting that improvement, I found that I need a good way to keep track of whether a change improved things.  There are a number of different parameters you can tweak, and you can find a set of parameters that optimize it, but it is hard to isolate what made the difference.  So I will think of a good way to log it.
+But while getting that improvement, I found that I need a good way to keep track of whether a change improved the results.  There are a number of different parameters you can tweak, so after many changes I might be getting better results, but it is hard to know _which change_ led to the better results.  This means I should think of a way to log my changes and the effects of those changes.
 
 # Ideas
- - A table on the wiki with:
-    - Before + after images of the performance + learning curves
-    - Key validation metrics (AUCs, accuracy, binary cross-entropy)
-        - I probably do not need to truly bootstrap these, but I should make a habit of getting at least 3-5 values pre- and post-change
-    - A list of the key parameters
-    - The 1-2 primary changes 
-
-Example:
+A table on this wiki, with the following columns:
 
 
 |Description of Change | Metrics (before) | Metrics (after) | ROC plot (before) | ROC plot (after) |
