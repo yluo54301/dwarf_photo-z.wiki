@@ -11,7 +11,11 @@
  - Create a system for using an input file of neural network hyperparameters (such as `n_conv_filters = ...`). Each time a new parameter file is used, hash it, and copy it to a directory. Use the hash in the "hyperparameter optimizing table", so that I don't need to include all the parameters in the table, but I can still look up the full set of hyperparameters if needed.
    - Complications: ensuring backward-compatibility would be a pain. I should probably just declare this bit of functionality unstable, and not expect backward-compatibility. (For example, if I add a new hyperparameter, I will probably add a default value matching the previous behavior [when possible] but not guarantee that this will always be possible.)
 
+
+
 # Priority 3 (Lowest Priority)
+ - Convert this "to do list" into a "project" or "issues" within this github repo?  Maybe wait a little longer, until the priority structure/potential tags start to settle down. (I don't want to constantly be retagging a bunch of stale issues, and I don't see _too_ much value in a kanban board, if I'm the only one looking at it.)
+
  - Create a way for visualizing "how" a neural network makes the classification. One possibility is getting this to work: https://blog.keras.io/how-convolutional-neural-networks-see-the-world.html
 
  - Figure out how to save + load RandomForest models, hopefully in a portable way (not with pickle)
