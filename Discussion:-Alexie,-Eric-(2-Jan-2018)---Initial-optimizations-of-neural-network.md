@@ -30,6 +30,8 @@ A table on this wiki, with the following columns:
 | Changed `n_conv_filters` from 8 to 16  | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | [image] | [image] |
 | Turned off image rotations of arbitrary angles  | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | <ul><li>ROC AUC = ...</li><li>Binary Cross Entropy = ... </li></ul> | [image] | [image] |
 
+I have since implemented a form of this table at: https://github.com/egentry/dwarf_photo-z/wiki/DNN-Optimization-Log
+
 # Problems I have experience in the past.
 1) It can be hard keeping the table and hyperparameter search systematic. As we come up with new ideas to test, it keeps adding extra dimensions. This is why I am thinking of simply having a column of "what changed" rather than a column for each parameter value (like `n_conv_filters`, `learning_rate`, ...)
 
