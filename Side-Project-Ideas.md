@@ -1,0 +1,17 @@
+# Overview
+
+This is meant to be a list of possible extensions of the current project. It'll be similar to [my own to-do list](https://github.com/egentry/dwarf_photo-z/wiki/To-do-list), but more geared towards other students looking for projects.
+
+# Projects
+Roughly listed from least complicated to most complicated.  I'll also add a project name to make it easier to cross-reference. 
+ - `loss function`: Shubhangi mentioned that there might be a better loss function for class-imbalanced problems.  Try that out, and compare to baseline results
+ - `regress M, z`: right now we have access to stellar mass (M) and distance (z; "redshift"), and we're creating a derived target "is nearby dwarf galaxy".  This means much of our "inaccuracy" is due to misclassifying galaxies that lie near our _arbitrary_ threshold.  Maybe it'd be better to just try to predict {M, z} using our network. (We'd still need to limit the amount of galaxies our DNN looks at, so maybe you'd use the RF filter to choose galaxies most likely to be within a _region_ of {M, z}, and then use the DNN to actually predict {M, z} of those galaxies.  
+
+ - `add catalog-provided features (e.g. photo-z)` : After the convolutional layers, but before the densely-connected layers, try concatenating in features like "HSC-predicted photo z". See if that provides any benefits.
+ - `test effects of batch normalization at input and hidden layers` : Right now we're not explicitly normalizing our inputs or weights. This is because the magnitude of our inputs is meaningful (which is generally not true of most ML applications).  Still, it'd be worth checking if batch normalization would help us, since it's been useful for other classification networks ([blog](https://towardsdatascience.com/batch-normalization-in-neural-networks-1ac91516821c), [paper](https://arxiv.org/abs/1502.03167)).  (Optional: to keep the "total brightness" information, try including the band-by-band photometry after the convolutional layers but before the dense layers.)
+
+ - `binned regression/regression with outlier detection` : If a galaxy has z_true ≈ 0.1, then we care about the size of the residual on our predicted z value.  If a galaxy has z_{true} ≈ 1.5, then we only care that it's an outlier. So rather than trying to predict z over a continuous range [0, ∞), we could simply bin it for 0 < z < .25, and then have an extra bin z>.25.
+
+ - `regression with uncertainties` : Use a variational approach to have the DNN predict {M, z} as well as the associated uncertainties (see [Levasseur, Hezaveh and Wechsler 2017](http://adsabs.harvard.edu/abs/2017ApJ...850L...7P)). To start off, just predict the independent uncertainties. If that looks good, try predicting the covariance matrix (for M,z).
+
+ - `Train image-selector at same time as classifier` : Right now I train a RF on catalog-provided inputs, to select the best 0.1% of galaxies. I then freeze the RF, and have it choose which images I should download. Then I train the DNN classifier.  But maybe we could train both simultaneously. I envision this as one large feed-forward network, that first starts with catalog-provided inputs, and then decides if it needs to pull in image-level inputs.  Open question: can `tensorflow`/`keras` deal with a network that "short circuits" (decides it doesn't need to see the images, if it's already sufficiently confident?)
