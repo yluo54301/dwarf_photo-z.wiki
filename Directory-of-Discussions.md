@@ -7,4 +7,5 @@ Each conversation gets its own wiki page. I'll then hand-organized it below.
     - Discussing training sets, data augmentation. Still in the process of finalizing + processing our "good" training set.
 
 # Alexie
- - [Alexie, Eric -- in person -- 2 Jan 2018](https://github.com/egentry/dwarf_photo-z/wiki/Discussion:-Alexie,-Eric-(2-Jan-2018)---Initial-optimizations-of-neural-network)
+ - [Alexie, Eric -- in person -- 2 Jan 2018](https://github.com/egentry/dwarf_photo-z/wiki/Discussion:-Alexie,-Eric-(2-Jan-2018)---Initial-optimizations-of-neural-network): initial optimization of classifier network and results
+ - [Alexie, Eric -- in person - 28 March 2018](https://github.com/egentry/dwarf_photo-z/wiki/Discussion:-Alexie,-Eric-(28-March-2018)): augmenting our training set with GANs and by "redshifting"
