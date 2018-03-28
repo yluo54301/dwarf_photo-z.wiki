@@ -26,8 +26,10 @@ And since we're at it, we might as well check the dependence of actively star fo
 Hopefully more information to come...
 
 ## [GAMA](http://www.gama-survey.org/)
+* Has a regular survey and also a fainter sample? We should look into this, and the differences between the two (especially w.r.t. number of relevant objects in each)
 
 ## [PRIMUS](https://cass.ucsd.edu/~acoil/primus/Home.html)
+* Forget the details. Some is color selected, some of it is not? We don’t want the color-selected sample
 
 ## [VIPERS](http://vipers.inaf.it/)
-
+* Also color-selected? Check this.
