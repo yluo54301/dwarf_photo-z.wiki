@@ -29,6 +29,7 @@ Hopefully more information to come...
 * Has a regular survey and also a fainter sample? We should look into this, and the differences between the two (especially w.r.t. number of relevant objects in each)
 * Regular survey vs. Fainter survey:
   * In [original proposal](http://www.gama-survey.org/doc/2007-03-14_aat.pdf): See section `Depth`. Main sample is r = 19.8 mag (complete; ~1050 targets / deg^2), with secondary sample of r=20.5 mg *and* K_AB < 18.9 mag (75% downsampled [randomly?], 300 targets / deg^2). They expect for redshifts z<0.1, the second sample will be still highly complete in r, despite the K cut.
+* [Expansion proposal](http://www.gama-survey.org/doc/2010-09-17_aat.pdf) (GAMA II - 2010): same limit of 19.8, just larger area
 
 ## [PRIMUS](https://cass.ucsd.edu/~acoil/primus/Home.html)
 * Forget the details. Some is color selected, some of it is not? We don’t want the color-selected sample
