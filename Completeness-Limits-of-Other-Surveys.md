@@ -33,6 +33,10 @@ Hopefully more information to come...
 
 ## [PRIMUS](https://cass.ucsd.edu/~acoil/primus/Home.html)
 * Forget the details. Some is color selected, some of it is not? We don’t want the color-selected sample
+* [target selection](https://arxiv.org/abs/1011.4307): targetted all to i=22.5; can back out completeness to i=23. Some additional galaxies targeted based on IR magnitudes
+* Prism-based spectra
+* 9 sq. deg. 
+* out to z=1
 
 ## [VIPERS](http://vipers.inaf.it/)
 * Also color-selected? Check this.
