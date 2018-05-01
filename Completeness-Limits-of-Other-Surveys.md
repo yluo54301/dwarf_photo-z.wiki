@@ -35,6 +35,7 @@ Hopefully more information to come...
   * `StellarMasses > StellarMasses.logmstar`
   * `SpecCat > SpecObj.Z`
 * ~3000 objects with 0 < z < 0.1 and 8 < log M_star < 9
+* But will the **surface brightness completeness** become a problem around log M ~ 8?  They might understand the total magnitude completeness, but SDSS doesn't have a great surface brightness limit. Look into + think about this.
 
 ## [PRIMUS](https://primus.ucsd.edu/)
 secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
@@ -45,6 +46,7 @@ secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
 * 130,000 "robust" objects; see [arxiv:1303.2672](https://arxiv.org/abs/1303.2672)
 * out to z=1
 * **Doesn't seem to include any stellar mass estimates**. In PRIMUS papers, it sounds like they construct but don't publish their own stellar mass estimates with the help of photometry from other surveys (e.g. COSMOS, XMM-LSS). See: [arXiv:1107.4368](https://arxiv.org/abs/1107.4368)
+ * Maybe this wouldn't be too hard, **if** it had overlap with HSC imaging.
 
 ## [VIPERS](http://vipers.inaf.it/)
 * **Focused on z~1 objects** (color-color selected for 0.5 < z < 1.2). This almost certainly means we don't want it.
