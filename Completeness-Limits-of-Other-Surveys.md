@@ -50,3 +50,5 @@ secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
 * **Focused on z~1 objects** (color-color selected for 0.5 < z < 1.2). This almost certainly means we don't want it.
 * 24 sq. deg.
 * 90,000 objects
+
+## Resolve
