@@ -40,6 +40,7 @@ secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
 * 9 sq. deg.  
 * 130,000 "robust" objects; see [arxiv:1303.2672](https://arxiv.org/abs/1303.2672)
 * out to z=1
+* **Doesn't seem to include any stellar mass estimates**. In PRIMUS papers, it sounds like they construct but don't publish their own stellar mass estimates with the help of photometry from other surveys (e.g. COSMOS, XMM-LSS). See: [arXiv:1107.4368](https://arxiv.org/abs/1107.4368)
 
 ## [VIPERS](http://vipers.inaf.it/)
 * **Focused on z~1 objects** (color-color selected for 0.5 < z < 1.2). This almost certainly means we don't want it.
