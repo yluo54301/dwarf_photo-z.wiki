@@ -30,7 +30,7 @@ Hopefully more information to come...
   * In [original proposal](http://www.gama-survey.org/doc/2007-03-14_aat.pdf): See section `Depth`. Main sample is r = 19.8 mag (complete; ~1050 targets / deg^2), with secondary sample of r=20.5 mg *and* K_AB < 18.9 mag (75% downsampled [randomly?], 300 targets / deg^2). They expect for redshifts z<0.1, the second sample will be still highly complete in r, despite the K cut.
 * [Expansion proposal](http://www.gama-survey.org/doc/2010-09-17_aat.pdf) (GAMA II - 2010): same limit of 19.8, just larger area
 * Area: ~ 286 sq. deg.
-* Targets: 215,000 objects
+* 215,000 objects
 
 ## [PRIMUS](https://primus.ucsd.edu/)
 secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
@@ -42,4 +42,6 @@ secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
 * out to z=1
 
 ## [VIPERS](http://vipers.inaf.it/)
-* Also color-selected? Check this.
+* **Focused on z~1 objects** (color-color selected for 0.5 < z < 1.2). This almost certainly means we don't want it.
+* 24 sq. deg.
+* 90,000 objects
