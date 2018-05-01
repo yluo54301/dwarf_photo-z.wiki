@@ -34,6 +34,7 @@ Hopefully more information to come...
 * Relevant Datatables:
   * `StellarMasses > StellarMasses.logmstar`
   * `SpecCat > SpecObj.Z`
+* ~3000 objects with 0 < z < 0.1 and 8 < log M_star < 9
 
 ## [PRIMUS](https://primus.ucsd.edu/)
 secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
