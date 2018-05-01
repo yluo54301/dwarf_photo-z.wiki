@@ -31,11 +31,13 @@ Hopefully more information to come...
   * In [original proposal](http://www.gama-survey.org/doc/2007-03-14_aat.pdf): See section `Depth`. Main sample is r = 19.8 mag (complete; ~1050 targets / deg^2), with secondary sample of r=20.5 mg *and* K_AB < 18.9 mag (75% downsampled [randomly?], 300 targets / deg^2). They expect for redshifts z<0.1, the second sample will be still highly complete in r, despite the K cut.
 * [Expansion proposal](http://www.gama-survey.org/doc/2010-09-17_aat.pdf) (GAMA II - 2010): same limit of 19.8, just larger area
 
-## [PRIMUS](https://cass.ucsd.edu/~acoil/primus/Home.html)
+## [PRIMUS](https://primus.ucsd.edu/)
+secondary link: (https://cass.ucsd.edu/~acoil/primus/Home.html)
 * Forget the details. Some is color selected, some of it is not? We don’t want the color-selected sample
 * [target selection](https://arxiv.org/abs/1011.4307): targetted all to i=22.5; can back out completeness to i=23. Some additional galaxies targeted based on IR magnitudes
 * Prism-based spectra
-* 9 sq. deg. 
+* 9 sq. deg.  
+* 130,000 "robust" objects; see [arxiv:1303.2672](https://arxiv.org/abs/1303.2672)
 * out to z=1
 
 ## [VIPERS](http://vipers.inaf.it/)
