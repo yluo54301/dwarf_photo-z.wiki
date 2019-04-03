@@ -12,7 +12,7 @@ Specifically, we want to identify 500-1000 objects per square degree (~170,000 o
 ## Magnitude Cut
 This is a classic astronomy approach: we know that these low redshift galaxies should be brighter than the overall population, so we could simply take the brightest galaxies (500-1000/sq. deg.) in a field, and call that our pre-cut.  This has the benefit of being very easy to understand. This has the downside of only using 1 band of photometry, when we have 5 bands of data available to us.
 
-To understand the motivation behind this approach, check out the clear differences in the magnitude distribution between dwarf and non-dwarf populations:![i-band magnitude distributions for dwarfs and non-dwarfs](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-magnitude_distribution.png?raw=true)
+To understand the motivation behind this approach, check out the clear differences in the magnitude distribution between dwarf and non-dwarf populations:![i-band magnitude distributions for dwarfs and non-dwarfs](https://github.com/yluo54301/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-magnitude_distribution.png?raw=true)
 
 
 ## Logistic Regression
@@ -33,16 +33,16 @@ This has the downside of being difficult to interpret. Since it's effectively a 
 
 To get a visual idea of the difference between Random Forest and Logistic Regression, check out the example below, [adapted from the scikit-learn documentation](http://scikit-learn.org/stable/auto_examples/classification/plot_classifier_comparison.html#sphx-glr-auto-examples-classification-plot-classifier-comparison-py). (For the purpose of the example, Linear SVM is close enough to Logistic Regression) 
 
-![classifier-example](https://raw.githubusercontent.com/egentry/dwarf_photo-z/master/misc/linkable_images/2017_06/2017_06_12-classifier_examples.png)
+![classifier-example](https://raw.githubusercontent.com/yluo54301/dwarf_photo-z/master/misc/linkable_images/2017_06/2017_06_12-classifier_examples.png)
 
 
 # Results
-Summary plots given below; for more details, check out [the classifier comparison notebook](https://github.com/egentry/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_comparison.ipynb).
+Summary plots given below; for more details, check out [the classifier comparison notebook](https://github.com/yluo54301/dwarf_photo-z/blob/master/dwarfz/catalog_only_classifier/classifier_comparison.ipynb).
 ## Completeness
-![Completeness as a function of number of objects per sq. deg. for each algorithm](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-completeness_vs_density.png?raw=true)
+![Completeness as a function of number of objects per sq. deg. for each algorithm](https://github.com/yluo54301/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-completeness_vs_density.png?raw=true)
 
 ## Purity
-![Purity as a function of number of objects per sq. deg. for each algorithm](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-purity_vs_density.png?raw=true)
+![Purity as a function of number of objects per sq. deg. for each algorithm](https://github.com/yluo54301/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-purity_vs_density.png?raw=true)
 
 # Summary
 Random Forest proved to be the best classifier out of the three approaches. At the targeted object density (~1000 objects per square degree) we expect to be able to reach ~80% completeness. We think this is pretty good, given that we've reduced the sample size by ~500x. Still, we'd always be happier if we could be more complete for the same density of objects.
