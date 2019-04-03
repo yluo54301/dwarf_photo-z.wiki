@@ -58,4 +58,4 @@ Everything in this section assumes 5 image channels, initially 200x200 pixels, c
 
 For reference, here's a single-band (50 pix)^2 cutout. There's nothing special about this galaxy; it's just meant to give you a sense of the resolution and level of pixelation.
 
-![sample galaxy cutout (single band; 50pix * 50 pix)](https://github.com/egentry/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
+![sample galaxy cutout (single band; 50pix * 50 pix)](https://github.com/yluo54301/dwarf_photo-z/blob/master/misc/linkable_images/2017_06/2017_06_12-sample-cutout.png?raw=true)
