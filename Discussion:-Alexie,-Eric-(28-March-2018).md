@@ -16,7 +16,7 @@ These tasks are pretty straightforward, and might be a good fit for an undergrad
 ## "Redshifting" local surveys
 Rather than trying to get "new" images just through machine learning (without adding any new information) it might be better to find _actual_ new images of dwarf galaxies. There probably won't be enough to find more with the proper redshift distribution, but maybe we can use some more-local dwarfs and "redshift" them to the proper distribution.
 
-I've created a page in the wiki ([Completeness Limits of Other Surveys](https://github.com/egentry/dwarf_photo-z/wiki/Completeness-Limits-of-Other-Surveys)) that discusses what surveys we might want and their drawbacks. In general, we will have to work around the trade-off of a survey being more deep or wider. Part of our challenge will be finding the survey that's best at being deep _and_ wide.
+I've created a page in the wiki ([Completeness Limits of Other Surveys](https://github.com/yluo54301/dwarf_photo-z/wiki/Completeness-Limits-of-Other-Surveys)) that discusses what surveys we might want and their drawbacks. In general, we will have to work around the trade-off of a survey being more deep or wider. Part of our challenge will be finding the survey that's best at being deep _and_ wide.
 
 Then eventually we will need a way to "redshift" these galaxy images.  The easiest part will simply be scaling the galaxy using the angular diameter distance. Next most difficult will be worrying about getting the signal to noise right.  The [probably?] most difficult [by far?] part will be to take the original image bands and interpolate properly to the redshifted bands.
 
