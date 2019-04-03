@@ -1,6 +1,8 @@
 # Overview
 
-This is meant to be a list of possible extensions of the current project. It'll be similar to [my own to-do list](https://github.com/egentry/dwarf_photo-z/wiki/To-do-list), but more geared towards other students looking for projects.
+**Note, these are probably out-of-date**
+
+This is meant to be a list of possible extensions of the current project. It'll be similar to [my own to-do list](https://github.com/yluo54301/dwarf_photo-z/wiki/To-do-list), but more geared towards other students looking for projects.
 
 # Projects
 Roughly listed from least complicated to most complicated.  I'll also add a project name to make it easier to cross-reference. 
@@ -18,4 +20,4 @@ Roughly listed from least complicated to most complicated.  I'll also add a proj
 
  - `regression with uncertainties` : Use a variational approach to have the DNN predict {M, z} as well as the associated uncertainties (see [Levasseur, Hezaveh and Wechsler 2017](http://adsabs.harvard.edu/abs/2017ApJ...850L...7P)). To start off, just predict the independent uncertainties. If that looks good, try predicting the covariance matrix (for M,z).
 
- - `Train image-selector at same time as classifier` : Right now I train a RF on catalog-provided inputs, to select the best 0.1% of galaxies ([wiki page](https://github.com/egentry/dwarf_photo-z/wiki/The-Pre-cuts)). I then freeze the RF, and have it choose which images I should download. Then I train the DNN classifier.  But maybe we could train both simultaneously. I envision this as one large feed-forward network, that first starts with catalog-provided inputs, and then decides if it needs to pull in image-level inputs.  Open question: can `tensorflow`/`keras` deal with a network that "short circuits" (decides it doesn't need to see the images, if it's already sufficiently confident? A genetic algorithm-like optimizer could handle this, but standard gradient-based optimizers might have difficulty?)
+ - `Train image-selector at same time as classifier` : Right now I train a RF on catalog-provided inputs, to select the best 0.1% of galaxies ([wiki page](https://github.com/yluo54301/dwarf_photo-z/wiki/The-Pre-cuts)). I then freeze the RF, and have it choose which images I should download. Then I train the DNN classifier.  But maybe we could train both simultaneously. I envision this as one large feed-forward network, that first starts with catalog-provided inputs, and then decides if it needs to pull in image-level inputs.  Open question: can `tensorflow`/`keras` deal with a network that "short circuits" (decides it doesn't need to see the images, if it's already sufficiently confident? A genetic algorithm-like optimizer could handle this, but standard gradient-based optimizers might have difficulty?)
